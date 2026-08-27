@@ -1,0 +1,2452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+
+  <title>GDG VITM | Core Recruitment 2026–27</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+
+    /* =========================
+       RESET
+    ========================= */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #050505;
+      color: #fff;
+      font-family: "Inter", sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+
+    /* =========================
+       VARIABLES
+    ========================= */
+
+    :root {
+      --blue: #4285f4;
+      --red: #ea4335;
+      --yellow: #fbbc05;
+      --green: #34a853;
+
+      --bg: #050505;
+      --card: #0c0c0e;
+      --border: rgba(255,255,255,.12);
+      --muted: #777;
+    }
+
+
+    /* =========================
+       LOADER
+    ========================= */
+
+    .loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      background: #050505;
+
+      transition:
+        opacity .7s ease,
+        visibility .7s ease;
+    }
+
+    .loader.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-box {
+      width: min(400px,80%);
+    }
+
+    .loader-top {
+      display: flex;
+      justify-content: space-between;
+
+      margin-bottom: 12px;
+
+      color: #777;
+
+      font-family: "DM Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .loader-bar {
+      height: 2px;
+      background: #222;
+      overflow: hidden;
+    }
+
+    .loader-progress {
+      width: 0%;
+      height: 100%;
+      background: white;
+
+      animation:
+        loading 1.6s
+        cubic-bezier(.77,0,.18,1)
+        forwards;
+    }
+
+    @keyframes loading {
+      to {
+        width: 100%;
+      }
+    }
+
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    nav {
+      position: fixed;
+
+      top: 0;
+      left: 0;
+
+      width: 100%;
+
+      padding: 22px 6%;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      z-index: 1000;
+
+      transition: .3s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(5,5,5,.78);
+
+      backdrop-filter: blur(18px);
+
+      border-bottom: 1px solid #222;
+    }
+
+
+    /* LOGO */
+
+    .logo {
+      display: flex;
+      align-items: center;
+
+      gap: 10px;
+
+      font-weight: 900;
+
+      letter-spacing: -1px;
+    }
+
+    .logo-circle {
+      width: 27px;
+      height: 27px;
+
+      border-radius: 50%;
+
+      background:
+        conic-gradient(
+          var(--blue),
+          var(--red),
+          var(--yellow),
+          var(--green),
+          var(--blue)
+        );
+
+      position: relative;
+    }
+
+    .logo-circle::after {
+      content: "";
+
+      position: absolute;
+
+      inset: 6px;
+
+      background: #050505;
+
+      border-radius: 50%;
+    }
+
+
+    /* NAV LINKS */
+
+    .nav-links {
+      display: flex;
+      gap: 35px;
+
+      list-style: none;
+
+      color: #888;
+
+      font-size: 12px;
+    }
+
+    .nav-links a {
+      transition: .25s;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+
+    /* NAV BUTTON */
+
+    .nav-button {
+      border: 1px solid #444;
+
+      padding: 11px 18px;
+
+      border-radius: 50px;
+
+      font-size: 12px;
+      font-weight: 700;
+
+      transition: .3s;
+    }
+
+    .nav-button:hover {
+      background: white;
+      color: black;
+
+      transform: translateY(-2px);
+    }
+
+
+    /* MOBILE MENU */
+
+    .menu-button {
+      display: none;
+
+      width: 42px;
+      height: 42px;
+
+      border: 1px solid #333;
+
+      border-radius: 50%;
+
+      background: transparent;
+
+      color: white;
+
+      font-size: 18px;
+    }
+
+    .mobile-menu {
+      display: none;
+
+      position: fixed;
+
+      top: 78px;
+
+      left: 5%;
+      right: 5%;
+
+      z-index: 999;
+
+      padding: 20px;
+
+      background: rgba(10,10,10,.96);
+
+      border: 1px solid #222;
+
+      border-radius: 20px;
+
+      backdrop-filter: blur(20px);
+    }
+
+    .mobile-menu.open {
+      display: grid;
+      gap: 15px;
+    }
+
+    .mobile-menu a {
+      padding: 10px;
+
+      color: #aaa;
+    }
+
+    .mobile-menu a:hover {
+      color: white;
+    }
+
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+
+      min-height: 100vh;
+
+      position: relative;
+
+      display: flex;
+
+      justify-content: center;
+      align-items: center;
+
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          circle at 50% 40%,
+          #17122b,
+          #080811 35%,
+          #030303 75%
+        );
+    }
+
+
+    /* GRID */
+
+    .grid {
+      position: absolute;
+
+      inset: 0;
+
+      opacity: .13;
+
+      background-image:
+
+        linear-gradient(
+          rgba(255,255,255,.2) 1px,
+          transparent 1px
+        ),
+
+        linear-gradient(
+          90deg,
+          rgba(255,255,255,.2) 1px,
+          transparent 1px
+        );
+
+      background-size: 65px 65px;
+
+      mask-image:
+        linear-gradient(
+          to bottom,
+          black,
+          transparent
+        );
+    }
+
+
+    /* HERO CONTENT */
+
+    .hero-content {
+
+      position: relative;
+
+      z-index: 10;
+
+      text-align: center;
+
+      width: min(1000px,90%);
+
+      padding-top: 40px;
+    }
+
+
+    /* EYEBROW */
+
+    .eyebrow {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+      padding: 9px 15px;
+
+      border: 1px solid #333;
+
+      border-radius: 50px;
+
+      color: #aaa;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 10px;
+
+      letter-spacing: 2px;
+
+      animation: fadeUp .8s .2s both;
+    }
+
+    .live-dot {
+
+      width: 6px;
+      height: 6px;
+
+      background: var(--green);
+
+      border-radius: 50%;
+
+      box-shadow:
+        0 0 15px var(--green);
+
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+
+      50% {
+        opacity: .3;
+        transform: scale(.6);
+      }
+
+    }
+
+
+    /* HERO TITLE */
+
+    .hero h1 {
+
+      margin-top: 30px;
+
+      font-size:
+        clamp(
+          75px,
+          15vw,
+          190px
+        );
+
+      line-height: .76;
+
+      letter-spacing: -.09em;
+
+      font-weight: 900;
+
+      background:
+        linear-gradient(
+          110deg,
+          white,
+          #b8b5ff,
+          white
+        );
+
+      background-size: 220%;
+
+      -webkit-background-clip: text;
+
+      -webkit-text-fill-color: transparent;
+
+      animation:
+        fadeUp 1s .35s both,
+        shine 6s linear infinite;
+    }
+
+    @keyframes shine {
+
+      to {
+        background-position: 220%;
+      }
+
+    }
+
+
+    .hero h2 {
+
+      margin-top: 32px;
+
+      font-size:
+        clamp(
+          14px,
+          2vw,
+          24px
+        );
+
+      letter-spacing: 8px;
+
+      font-weight: 500;
+
+      color: #aaa;
+
+      animation:
+        fadeUp 1s .5s both;
+    }
+
+
+    .hero-description {
+
+      max-width: 580px;
+
+      margin: 24px auto 0;
+
+      color: #777;
+
+      line-height: 1.8;
+
+      font-size: 14px;
+
+      animation:
+        fadeUp 1s .65s both;
+    }
+
+
+    /* BUTTONS */
+
+    .hero-buttons {
+
+      display: flex;
+
+      justify-content: center;
+
+      gap: 12px;
+
+      margin-top: 32px;
+
+      animation:
+        fadeUp 1s .8s both;
+    }
+
+    .button {
+
+      min-height: 48px;
+
+      padding: 0 23px;
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 8px;
+
+      border-radius: 50px;
+
+      font-size: 12px;
+
+      font-weight: 800;
+
+      transition: .3s;
+
+      position: relative;
+
+      overflow: hidden;
+    }
+
+    .button-primary {
+
+      background: white;
+
+      color: black;
+    }
+
+    .button-primary:hover {
+
+      transform: translateY(-4px);
+
+      box-shadow:
+        0 18px 50px
+        rgba(255,255,255,.15);
+    }
+
+    .button-secondary {
+
+      border: 1px solid #444;
+
+      color: white;
+    }
+
+    .button-secondary:hover {
+
+      background: #151515;
+
+      transform: translateY(-4px);
+    }
+
+
+    /* SCROLL */
+
+    .scroll {
+
+      position: absolute;
+
+      bottom: 30px;
+
+      left: 50%;
+
+      transform: translateX(-50%);
+
+      color: #555;
+
+      font-family: "DM Mono", monospace;
+
+      font-size: 9px;
+
+      letter-spacing: 2px;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+    }
+
+    .scroll-line {
+
+      width: 40px;
+      height: 1px;
+
+      background: #333;
+    }
+
+
+    /* =========================
+       FLOATING SHAPES
+    ========================= */
+
+    .shape {
+
+      position: absolute;
+
+      z-index: 3;
+
+      pointer-events: none;
+
+      animation:
+        float 8s ease-in-out infinite;
+    }
+
+    .shape-one {
+
+      width: 150px;
+      height: 150px;
+
+      left: 5%;
+      top: 17%;
+
+      background:
+        linear-gradient(
+          135deg,
+          #7c3aed,
+          #3b82f6
+        );
+
+      clip-path:
+        polygon(
+          0 20%,
+          70% 0,
+          100% 70%,
+          30% 100%
+        );
+
+      transform: rotate(25deg);
+    }
+
+
+    .shape-two {
+
+      width: 110px;
+      height: 110px;
+
+      right: 7%;
+      top: 19%;
+
+      background:
+        linear-gradient(
+          135deg,
+          #fbbc05,
+          #ea4335
+        );
+
+      clip-path:
+        polygon(
+          20% 0,
+          100% 30%,
+          70% 100%,
+          0 70%
+        );
+
+      animation-delay: 1s;
+    }
+
+
+    .shape-three {
+
+      width: 90px;
+      height: 90px;
+
+      left: 14%;
+      bottom: 12%;
+
+      background:
+        linear-gradient(
+          135deg,
+          #34a853,
+          #4285f4
+        );
+
+      clip-path:
+        polygon(
+          50% 0,
+          100% 50%,
+          50% 100%,
+          0 50%
+        );
+
+      animation-delay: 2s;
+    }
+
+
+    .shape-four {
+
+      width: 165px;
+      height: 165px;
+
+      right: 14%;
+      bottom: 9%;
+
+      background:
+        linear-gradient(
+          135deg,
+          #ea4335,
+          #9333ea
+        );
+
+      clip-path:
+        polygon(
+          50% 0,
+          100% 35%,
+          70% 100%,
+          20% 70%
+        );
+
+      animation-delay: 3s;
+    }
+
+
+    @keyframes float {
+
+      0%,100% {
+        transform:
+          translateY(0)
+          rotate(15deg);
+      }
+
+      50% {
+        transform:
+          translateY(-30px)
+          rotate(30deg);
+      }
+
+    }
+
+
+    /* =========================
+       SECTIONS
+    ========================= */
+
+    section {
+
+      padding:
+        140px 8%;
+
+      border-top:
+        1px solid rgba(255,255,255,.05);
+    }
+
+    .container {
+
+      max-width: 1250px;
+
+      margin: auto;
+    }
+
+
+    .section-label {
+
+      color: #666;
+
+      font-family:
+        "DM Mono",
+        monospace;
+
+      font-size: 11px;
+
+      letter-spacing: 3px;
+
+      margin-bottom: 22px;
+    }
+
+
+    .section-title {
+
+      font-size:
+        clamp(
+          45px,
+          7vw,
+          90px
+        );
+
+      line-height: .92;
+
+      letter-spacing: -.075em;
+    }
+
+
+    .gradient {
+
+      background:
+        linear-gradient(
+          90deg,
+          var(--blue),
+          #a855f7,
+          var(--red)
+        );
+
+      background-size: 200%;
+
+      -webkit-background-clip: text;
+
+      -webkit-text-fill-color: transparent;
+
+      animation:
+        shine 6s linear infinite;
+    }
+
+
+    /* =========================
+       ABOUT
+    ========================= */
+
+    .about-description {
+
+      max-width: 720px;
+
+      margin-top: 30px;
+
+      color: #85858b;
+
+      line-height: 1.9;
+
+      font-size: 16px;
+    }
+
+
+    /* CARDS */
+
+    .cards {
+
+      margin-top: 70px;
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(3,1fr);
+
+      gap: 18px;
+    }
+
+    .card {
+
+      min-height: 320px;
+
+      padding: 32px;
+
+      border:
+        1px solid #222;
+
+      border-radius: 25px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(255,255,255,.05),
+          rgba(255,255,255,.01)
+        );
+
+      transition:
+        transform .4s,
+        border .4s;
+
+      position: relative;
+
+      overflow: hidden;
+    }
+
+    .card:hover {
+
+      transform:
+        translateY(-10px);
+
+      border-color:
+        #555;
+    }
+
+    .card-number {
+
+      color: #555;
+
+      font-family:
+        "DM Mono",
+        monospace;
+
+      font-size: 11px;
+    }
+
+    .card h3 {
+
+      margin-top: 100px;
+
+      font-size: 35px;
+
+      letter-spacing: -.05em;
+    }
+
+    .card p {
+
+      margin-top: 15px;
+
+      color: #777;
+
+      line-height: 1.7;
+
+      font-size: 14px;
+    }
+
+    .orb {
+
+      position: absolute;
+
+      width: 130px;
+      height: 130px;
+
+      right: -50px;
+      top: -50px;
+
+      border-radius: 50%;
+
+      filter: blur(35px);
+
+      opacity: .15;
+    }
+
+    .card:nth-child(1) .orb {
+      background: var(--blue);
+    }
+
+    .card:nth-child(2) .orb {
+      background: var(--green);
+    }
+
+    .card:nth-child(3) .orb {
+      background: var(--red);
+    }
+
+
+    /* =========================
+       DOMAINS
+    ========================= */
+
+    .domains {
+
+      margin-top: 70px;
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(2,1fr);
+    }
+
+    .domain {
+
+      min-height: 115px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      padding: 25px 0;
+
+      border-top:
+        1px solid #222;
+
+      transition: .35s;
+    }
+
+    .domain:nth-last-child(-n+2) {
+
+      border-bottom:
+        1px solid #222;
+    }
+
+    .domain h3 {
+
+      font-size:
+        clamp(
+          25px,
+          4vw,
+          52px
+        );
+
+      letter-spacing: -.06em;
+
+      transition: .3s;
+    }
+
+    .domain span {
+
+      color: #555;
+
+      font-family:
+        "DM Mono",
+        monospace;
+
+      font-size: 11px;
+    }
+
+    .domain:hover {
+
+      padding-left: 20px;
+
+      background:
+        rgba(255,255,255,.025);
+    }
+
+    .domain:hover h3 {
+
+      transform:
+        translateX(5px);
+    }
+
+
+    /* =========================
+       PROCESS
+    ========================= */
+
+    .timeline {
+
+      margin-top: 70px;
+
+      border-top:
+        1px solid #222;
+    }
+
+    .step {
+
+      min-height: 105px;
+
+      display: grid;
+
+      grid-template-columns:
+        90px 1fr 60px;
+
+      align-items: center;
+
+      border-bottom:
+        1px solid #222;
+
+      transition: .3s;
+    }
+
+    .step:hover {
+
+      padding-left: 15px;
+
+      background:
+        rgba(255,255,255,.02);
+    }
+
+    .step-number {
+
+      color: #555;
+
+      font-family:
+        "DM Mono",
+        monospace;
+
+      font-size: 11px;
+    }
+
+    .step h3 {
+
+      font-size:
+        clamp(
+          22px,
+          3vw,
+          35px
+        );
+
+      letter-spacing: -.04em;
+    }
+
+    .step-arrow {
+
+      text-align: right;
+
+      color: #666;
+
+      transition: .3s;
+    }
+
+    .step:hover .step-arrow {
+
+      color: white;
+
+      transform:
+        translate(5px,-5px);
+    }
+
+
+    /* =========================
+       STATS
+    ========================= */
+
+    .stats {
+
+      margin-top: 70px;
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(3,1fr);
+
+      border:
+        1px solid #222;
+
+      border-radius: 25px;
+
+      overflow: hidden;
+    }
+
+    .stat {
+
+      text-align: center;
+
+      padding: 45px 20px;
+
+      border-right:
+        1px solid #222;
+    }
+
+    .stat:last-child {
+
+      border-right: 0;
+    }
+
+    .stat strong {
+
+      display: block;
+
+      font-size:
+        clamp(
+          45px,
+          6vw,
+          75px
+        );
+
+      letter-spacing: -.07em;
+    }
+
+    .stat span {
+
+      display: block;
+
+      margin-top: 10px;
+
+      color: #666;
+
+      font-family:
+        "DM Mono",
+        monospace;
+
+      font-size: 10px;
+
+      letter-spacing: 2px;
+    }
+
+
+    /* =========================
+       CTA
+    ========================= */
+
+    .cta {
+
+      min-height: 75vh;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      text-align: center;
+
+      background:
+        radial-gradient(
+          circle at center,
+          #17112d,
+          transparent 65%
+        );
+    }
+
+    .cta h2 {
+
+      font-size:
+        clamp(
+          60px,
+          10vw,
+          135px
+        );
+
+      line-height: .82;
+
+      letter-spacing: -.09em;
+    }
+
+    .cta p {
+
+      max-width: 520px;
+
+      margin: 30px auto;
+
+      color: #777;
+
+      line-height: 1.7;
+    }
+
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+
+      padding:
+        50px 8%;
+
+      border-top:
+        1px solid #222;
+
+      display: flex;
+
+      justify-content:
+        space-between;
+
+      gap: 20px;
+
+      color: #666;
+
+      font-family:
+        "DM Mono",
+        monospace;
+
+      font-size: 10px;
+
+      letter-spacing: 1px;
+    }
+
+
+    /* =========================
+       SCROLL ANIMATION
+    ========================= */
+
+    .reveal {
+
+      opacity: 0;
+
+      transform:
+        translateY(40px);
+
+      transition:
+        opacity .8s ease,
+        transform .8s ease;
+    }
+
+    .reveal.show {
+
+      opacity: 1;
+
+      transform:
+        translateY(0);
+    }
+
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media(max-width:850px) {
+
+      .nav-links,
+      .nav-button {
+        display: none;
+      }
+
+      .menu-button {
+        display: block;
+      }
+
+      .hero h2 {
+        letter-spacing: 4px;
+      }
+
+      .shape-one {
+        left: -50px;
+      }
+
+      .shape-two {
+        right: -40px;
+      }
+
+      .shape-three {
+        left: -20px;
+      }
+
+      .shape-four {
+        right: -50px;
+      }
+
+      section {
+        padding: 100px 6%;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .domains {
+        grid-template-columns: 1fr;
+      }
+
+      .domain:nth-last-child(2) {
+        border-bottom: 0;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        border-right: 0;
+        border-bottom: 1px solid #222;
+      }
+
+      .stat:last-child {
+        border-bottom: 0;
+      }
+
+      footer {
+        flex-direction: column;
+      }
+
+    }
+
+
+    @media(max-width:500px) {
+
+      .hero h1 {
+        font-size: 24vw;
+      }
+
+      .hero h2 {
+        font-size: 11px;
+        letter-spacing: 3px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        width: 85%;
+        margin-inline: auto;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .shape {
+        opacity: .4;
+        transform: scale(.7);
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+  <!-- =========================
+       LOADER
+  ========================= -->
+
+  <div class="loader" id="loader">
+
+    <div class="loader-box">
+
+      <div class="loader-top">
+
+        <span>GDG VITM</span>
+
+        <span id="loaderText">
+          INITIALIZING
+        </span>
+
+      </div>
+
+      <div class="loader-bar">
+
+        <div class="loader-progress"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =========================
+       NAVBAR
+  ========================= -->
+
+  <nav id="navbar">
+
+    <a href="#home" class="logo">
+
+      <span class="logo-circle"></span>
+
+      <span>GDG VITM</span>
+
+    </a>
+
+
+    <ul class="nav-links">
+
+      <li>
+        <a href="#about">
+          ABOUT
+        </a>
+      </li>
+
+      <li>
+        <a href="#domains">
+          DOMAINS
+        </a>
+      </li>
+
+      <li>
+        <a href="#process">
+          PROCESS
+        </a>
+      </li>
+
+    </ul>
+
+
+    <a
+      href="#apply"
+      class="nav-button"
+    >
+      JOIN CORE ↗
+    </a>
+
+
+    <button
+      class="menu-button"
+      id="menuButton"
+    >
+      ☰
+    </button>
+
+  </nav>
+
+
+  <!-- MOBILE MENU -->
+
+  <div
+    class="mobile-menu"
+    id="mobileMenu"
+  >
+
+    <a href="#about">
+      ABOUT
+    </a>
+
+    <a href="#domains">
+      DOMAINS
+    </a>
+
+    <a href="#process">
+      PROCESS
+    </a>
+
+    <a href="#apply">
+      JOIN CORE ↗
+    </a>
+
+  </div>
+
+
+
+  <!-- =========================
+       HERO
+  ========================= -->
+
+  <header
+    class="hero"
+    id="home"
+  >
+
+    <div class="grid"></div>
+
+
+    <!-- FLOATING SHAPES -->
+
+    <div class="shape shape-one"></div>
+
+    <div class="shape shape-two"></div>
+
+    <div class="shape shape-three"></div>
+
+    <div class="shape shape-four"></div>
+
+
+    <div class="hero-content">
+
+
+      <div class="eyebrow">
+
+        <span class="live-dot"></span>
+
+        CORE RECRUITMENT 2026–27
+
+      </div>
+
+
+      <h1>
+
+        GDG<br>
+
+        VITM
+
+      </h1>
+
+
+      <h2>
+
+        BUILD. CONNECT. LEAD.
+
+      </h2>
+
+
+      <p class="hero-description">
+
+        A community of developers, designers,
+        creators and innovators. Step into
+        the core team and build experiences
+        that matter.
+
+      </p>
+
+
+      <div class="hero-buttons">
+
+        <a
+          href="#apply"
+          class="button button-primary"
+        >
+
+          JOIN THE CORE →
+
+        </a>
+
+
+        <a
+          href="#about"
+          class="button button-secondary"
+        >
+
+          EXPLORE ↓
+
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="scroll">
+
+      SCROLL TO EXPLORE
+
+      <span class="scroll-line"></span>
+
+    </div>
+
+  </header>
+
+
+
+  <!-- =========================
+       ABOUT
+  ========================= -->
+
+  <section id="about">
+
+    <div class="container reveal">
+
+
+      <div class="section-label">
+
+        01 — WHO WE ARE
+
+      </div>
+
+
+      <h2 class="section-title">
+
+        WE DON'T JUST<br>
+
+        <span class="gradient">
+          BUILD PROJECTS.
+        </span>
+
+        <br>
+
+        WE BUILD PEOPLE.
+
+      </h2>
+
+
+      <p class="about-description">
+
+        GDG VITM is a community where
+        technology meets creativity.
+        The core team brings together
+        passionate students who want to
+        learn, create, collaborate and lead.
+
+      </p>
+
+
+      <div class="cards">
+
+
+        <div class="card">
+
+          <div class="orb"></div>
+
+          <div class="card-number">
+            01 / BUILD
+          </div>
+
+          <h3>
+            BUILD
+          </h3>
+
+          <p>
+            Turn ideas into real projects
+            and solve problems using technology.
+          </p>
+
+        </div>
+
+
+        <div class="card">
+
+          <div class="orb"></div>
+
+          <div class="card-number">
+            02 / CONNECT
+          </div>
+
+          <h3>
+            CONNECT
+          </h3>
+
+          <p>
+            Meet developers, designers and
+            creators who share the same curiosity.
+          </p>
+
+        </div>
+
+
+        <div class="card">
+
+          <div class="orb"></div>
+
+          <div class="card-number">
+            03 / LEAD
+          </div>
+
+          <h3>
+            LEAD
+          </h3>
+
+          <p>
+            Take ownership, organize experiences
+            and create an impact on campus.
+          </p>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =========================
+       DOMAINS
+  ========================= -->
+
+  <section id="domains">
+
+    <div class="container reveal">
+
+
+      <div class="section-label">
+
+        02 — DOMAINS
+
+      </div>
+
+
+      <h2 class="section-title">
+
+        FIND YOUR<br>
+
+        <span class="gradient">
+          SPACE.
+        </span>
+
+      </h2>
+
+
+      <div class="domains">
+
+
+        <a
+          href="#apply"
+          class="domain"
+        >
+
+          <h3>
+            TECH
+          </h3>
+
+          <span>
+            01 ↗
+          </span>
+
+        </a>
+
+
+        <a
+          href="#apply"
+          class="domain"
+        >
+
+          <h3>
+            DESIGN
+          </h3>
+
+          <span>
+            02 ↗
+          </span>
+
+        </a>
+
+
+        <a
+          href="#apply"
+          class="domain"
+        >
+
+          <h3>
+            CONTENT
+          </h3>
+
+          <span>
+            03 ↗
+          </span>
+
+        </a>
+
+
+        <a
+          href="#apply"
+          class="domain"
+        >
+
+          <h3>
+            PR & OUTREACH
+          </h3>
+
+          <span>
+            04 ↗
+          </span>
+
+        </a>
+
+
+        <a
+          href="#apply"
+          class="domain"
+        >
+
+          <h3>
+            EVENTS
+          </h3>
+
+          <span>
+            05 ↗
+          </span>
+
+        </a>
+
+
+        <a
+          href="#apply"
+          class="domain"
+        >
+
+          <h3>
+            MANAGEMENT
+          </h3>
+
+          <span>
+            06 ↗
+          </span>
+
+        </a>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =========================
+       RECRUITMENT PROCESS
+  ========================= -->
+
+  <section id="process">
+
+    <div class="container reveal">
+
+
+      <div class="section-label">
+
+        03 — RECRUITMENT
+
+      </div>
+
+
+      <h2 class="section-title">
+
+        YOUR JOURNEY<br>
+
+        <span class="gradient">
+          STARTS HERE.
+        </span>
+
+      </h2>
+
+
+      <div class="timeline">
+
+
+        <div class="step">
+
+          <span class="step-number">
+            01
+          </span>
+
+          <h3>
+            APPLY
+          </h3>
+
+          <span class="step-arrow">
+            ↗
+          </span>
+
+        </div>
+
+
+        <div class="step">
+
+          <span class="step-number">
+            02
+          </span>
+
+          <h3>
+            SHORTLIST
+          </h3>
+
+          <span class="step-arrow">
+            ↗
+          </span>
+
+        </div>
+
+
+        <div class="step">
+
+          <span class="step-number">
+            03
+          </span>
+
+          <h3>
+            CHALLENGE
+          </h3>
+
+          <span class="step-arrow">
+            ↗
+          </span>
+
+        </div>
+
+
+        <div class="step">
+
+          <span class="step-number">
+            04
+          </span>
+
+          <h3>
+            INTERACTION
+          </h3>
+
+          <span class="step-arrow">
+            ↗
+          </span>
+
+        </div>
+
+
+        <div class="step">
+
+          <span class="step-number">
+            05
+          </span>
+
+          <h3>
+            WELCOME TO CORE
+          </h3>
+
+          <span class="step-arrow">
+            ↗
+          </span>
+
+        </div>
+
+
+      </div>
+
+
+      <!-- STATS -->
+
+      <div class="stats">
+
+
+        <div class="stat">
+
+          <strong>
+            01
+          </strong>
+
+          <span>
+            COMMUNITY
+          </span>
+
+        </div>
+
+
+        <div class="stat">
+
+          <strong>
+            26
+          </strong>
+
+          <span>
+            RECRUITMENT YEAR
+          </span>
+
+        </div>
+
+
+        <div class="stat">
+
+          <strong>
+            27
+          </strong>
+
+          <span>
+            CORE BATCH
+          </span>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =========================
+       CTA
+  ========================= -->
+
+  <section
+    class="cta"
+    id="apply"
+  >
+
+    <div class="container reveal">
+
+
+      <div class="section-label">
+
+        04 — YOUR TURN
+
+      </div>
+
+
+      <h2>
+
+        READY TO<br>
+
+        <span class="gradient">
+          BUILD?
+        </span>
+
+      </h2>
+
+
+      <p>
+
+        Your ideas. Your creativity.
+        Your community. It's time to
+        become part of GDG VITM Core.
+
+      </p>
+
+
+      <!--
+        IMPORTANT:
+        Replace # with the official
+        GDG VITM application link.
+      -->
+
+      <a
+        href="#"
+        class="button button-primary"
+        id="applyButton"
+      >
+
+        APPLY NOW ↗
+
+      </a>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =========================
+       FOOTER
+  ========================= -->
+
+  <footer>
+
+    <div>
+      © 2026 GDG VITM
+    </div>
+
+    <div>
+      GOOGLE DEVELOPER GROUPS · VITM
+    </div>
+
+    <div>
+      CORE RECRUITMENT 26–27
+    </div>
+
+  </footer>
+
+
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================= -->
+
+  <script>
+
+
+    /* =========================
+       LOADER
+    ========================= */
+
+    const loader =
+      document.getElementById("loader");
+
+    const loaderText =
+      document.getElementById("loaderText");
+
+
+    const loadingStates = [
+      "INITIALIZING",
+      "LOADING",
+      "READY"
+    ];
+
+
+    loadingStates.forEach(
+      (state,index) => {
+
+        setTimeout(() => {
+
+          loaderText.textContent =
+            state;
+
+        }, index * 500);
+
+      }
+    );
+
+
+    window.addEventListener(
+      "load",
+      () => {
+
+        setTimeout(() => {
+
+          loader.classList.add("hide");
+
+        },1700);
+
+      }
+    );
+
+
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    const navbar =
+      document.getElementById("navbar");
+
+
+    window.addEventListener(
+      "scroll",
+      () => {
+
+        if(window.scrollY > 30) {
+
+          navbar.classList.add(
+            "scrolled"
+          );
+
+        } else {
+
+          navbar.classList.remove(
+            "scrolled"
+          );
+
+        }
+
+      }
+    );
+
+
+
+    /* =========================
+       MOBILE MENU
+    ========================= */
+
+    const menuButton =
+      document.getElementById(
+        "menuButton"
+      );
+
+    const mobileMenu =
+      document.getElementById(
+        "mobileMenu"
+      );
+
+
+    menuButton.addEventListener(
+      "click",
+      () => {
+
+        mobileMenu.classList.toggle(
+          "open"
+        );
+
+
+        menuButton.textContent =
+          mobileMenu.classList.contains("open")
+            ? "×"
+            : "☰";
+
+      }
+    );
+
+
+    document
+      .querySelectorAll(
+        ".mobile-menu a"
+      )
+      .forEach(link => {
+
+        link.addEventListener(
+          "click",
+          () => {
+
+            mobileMenu.classList.remove(
+              "open"
+            );
+
+            menuButton.textContent =
+              "☰";
+
+          }
+        );
+
+      });
+
+
+
+    /* =========================
+       MOUSE PARALLAX
+    ========================= */
+
+    const shapes =
+      document.querySelectorAll(
+        ".shape"
+      );
+
+
+    document.addEventListener(
+      "pointermove",
+      event => {
+
+        const x =
+          (window.innerWidth / 2 -
+          event.clientX) / 35;
+
+        const y =
+          (window.innerHeight / 2 -
+          event.clientY) / 35;
+
+
+        shapes.forEach(
+          (shape,index) => {
+
+            const strength =
+              (index + 1) * .5;
+
+
+            shape.style.marginLeft =
+              `${x * strength}px`;
+
+            shape.style.marginTop =
+              `${y * strength}px`;
+
+          }
+        );
+
+      }
+    );
+
+
+
+    /* =========================
+       SCROLL REVEAL
+    ========================= */
+
+    const revealElements =
+      document.querySelectorAll(
+        ".reveal"
+      );
+
+
+    const observer =
+      new IntersectionObserver(
+        entries => {
+
+          entries.forEach(
+            entry => {
+
+              if(
+                entry.isIntersecting
+              ) {
+
+                entry.target.classList.add(
+                  "show"
+                );
+
+                observer.unobserve(
+                  entry.target
+                );
+
+              }
+
+            }
+          );
+
+        },
+        {
+          threshold: .12
+        }
+      );
+
+
+    revealElements.forEach(
+      element => {
+
+        observer.observe(element);
+
+      }
+    );
+
+
+
+    /* =========================
+       CARD MOUSE EFFECT
+    ========================= */
+
+    document
+      .querySelectorAll(".card")
+      .forEach(card => {
+
+
+        card.addEventListener(
+          "mousemove",
+          event => {
+
+            const rect =
+              card.getBoundingClientRect();
+
+
+            const x =
+              event.clientX -
+              rect.left;
+
+
+            const y =
+              event.clientY -
+              rect.top;
+
+
+            const rotateX =
+              (y - rect.height / 2)
+              / 25;
+
+
+            const rotateY =
+              (rect.width / 2 - x)
+              / 25;
+
+
+            card.style.transform =
+              `
+              perspective(700px)
+              rotateX(${rotateX}deg)
+              rotateY(${rotateY}deg)
+              translateY(-8px)
+              `;
+
+          }
+        );
+
+
+        card.addEventListener(
+          "mouseleave",
+          () => {
+
+            card.style.transform =
+              "translateY(0)";
+
+          }
+        );
+
+      });
+
+
+
+    /* =========================
+       APPLY BUTTON
+    ========================= */
+
+    document
+      .getElementById("applyButton")
+      .addEventListener(
+        "click",
+        event => {
+
+          if(
+            event.currentTarget
+              .getAttribute("href")
+              === "#"
+          ) {
+
+            event.preventDefault();
+
+            alert(
+              "Add the official GDG VITM application link here."
+            );
+
+          }
+
+        }
+      );
+
+
+  </script>
+
+</body>
+</html>
